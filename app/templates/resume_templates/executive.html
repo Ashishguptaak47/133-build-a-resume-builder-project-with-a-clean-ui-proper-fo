@@ -1,0 +1,76 @@
+<div class="template-executive">
+    <div class="exec-topbar"></div>
+    <header class="exec-header">
+        <h1 class="exec-name">{{ resume.full_name }}</h1>
+        <div class="exec-title">{{ resume.title }}</div>
+        <div class="exec-rule"></div>
+        <div class="exec-contacts">
+            {% if resume.email %}<span>{{ resume.email }}</span>{% endif %}
+            {% if resume.phone %}<span>|</span><span>{{ resume.phone }}</span>{% endif %}
+            {% if resume.location %}<span>|</span><span>{{ resume.location }}</span>{% endif %}
+            {% if resume.website %}<span>|</span><span>{{ resume.website }}</span>{% endif %}
+        </div>
+    </header>
+
+    {% if resume.summary %}
+    <section class="exec-section">
+        <h2 class="exec-heading">Executive Summary</h2>
+        <p class="exec-body">{{ resume.summary }}</p>
+    </section>
+    {% endif %}
+
+    {% if resume.skills and resume.skills|length > 0 %}
+    <section class="exec-section">
+        <h2 class="exec-heading">Expertise & Technologies</h2>
+        <p class="exec-body exec-skills">{{ resume.skills|join(' • ') }}</p>
+    </section>
+    {% endif %}
+
+    {% if resume.experience and resume.experience|length > 0 %}
+    <section class="exec-section">
+        <h2 class="exec-heading">Leadership & Experience</h2>
+        {% for item in resume.experience %}
+        <div class="exec-item">
+            <div class="exec-item-title-row">
+                <span class="exec-role">{{ item.title }}</span>
+                <span class="exec-dates">{{ item.start_date }} - {{ "Present" if item.current else item.end_date }}</span>
+            </div>
+            <div class="exec-company-row">{{ item.company }}{% if item.location %} — {{ item.location }}{% endif %}</div>
+            {% if item.description %}<p class="exec-body">{{ item.description }}</p>{% endif %}
+        </div>
+        {% endfor %}
+    </section>
+    {% endif %}
+
+    {% if resume.projects and resume.projects|length > 0 %}
+    <section class="exec-section">
+        <h2 class="exec-heading">Notable Initiatives</h2>
+        {% for proj in resume.projects %}
+        <div class="exec-item">
+            <div class="exec-item-title-row">
+                <span class="exec-role">{{ proj.name }}</span>
+                {% if proj.link %}<span class="exec-dates">{{ proj.link }}</span>{% endif %}
+            </div>
+            {% if proj.technologies %}<div class="exec-company-row">Tech: {{ proj.technologies }}</div>{% endif %}
+            {% if proj.description %}<p class="exec-body">{{ proj.description }}</p>{% endif %}
+        </div>
+        {% endfor %}
+    </section>
+    {% endif %}
+
+    {% if resume.education and resume.education|length > 0 %}
+    <section class="exec-section">
+        <h2 class="exec-heading">Education</h2>
+        {% for edu in resume.education %}
+        <div class="exec-item">
+            <div class="exec-item-title-row">
+                <span class="exec-role">{{ edu.degree }}</span>
+                <span class="exec-dates">{{ edu.year }}</span>
+            </div>
+            <div class="exec-company-row">{{ edu.institution }}</div>
+            {% if edu.details %}<p class="exec-body">{{ edu.details }}</p>{% endif %}
+        </div>
+        {% endfor %}
+    </section>
+    {% endif %}
+</div>

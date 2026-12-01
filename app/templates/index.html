@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ResumeCraft | Clean Resume Builder</title>
+    <link rel="stylesheet" href="{{ url_static('css/style.css') if url_static is defined else '/static/css/style.css' }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <header class="top-bar">
+            <div class="brand">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                <span>ResumeCraft</span>
+            </div>
+            <div class="top-actions">
+                <button id="btn-load-sample" class="btn btn-outline">Load Sample</button>
+                <button id="btn-export-json" class="btn btn-outline">Export JSON</button>
+                <label class="btn btn-outline file-label">
+                    Import JSON
+                    <input type="file" id="input-import-json" accept=".json" style="display:none">
+                </label>
+                <button id="btn-print" class="btn btn-primary">Print / Save PDF</button>
+            </div>
+        </header>
+
+        <div class="workspace">
+            <!-- Editor Sidebar -->
+            <aside class="editor-pane">
+                <div class="pane-header">
+                    <h2>Resume Information</h2>
+                    <div class="theme-selector">
+                        <label for="select-template">Theme:</label>
+                        <select id="select-template">
+                            <option value="modern">Modern Clean</option>
+                            <option value="minimal">Minimalist</option>
+                            <option value="executive">Executive Serif</option>
+                        </select>
+                    </div>
+                </div>
+
+                <form id="resume-form" onsubmit="return false;">
+                    <section class="form-section">
+                        <h3>Personal Details</h3>
+                        <div class="grid-2">
+                            <div class="field">
+                                <label>Full Name</label>
+                                <input type="text" id="full_name" name="full_name" required>
+                            </div>
+                            <div class="field">
+                                <label>Target Title</label>
+                                <input type="text" id="title" name="title" required>
+                            </div>
+                        </div>
+                        <div class="grid-2">
+                            <div class="field">
+                                <label>Email</label>
+                                <input type="email" id="email" name="email" required>
+                            </div>
+                            <div class="field">
+                                <label>Phone</label>
+                                <input type="text" id="phone" name="phone">
+                            </div>
+                        </div>
+                        <div class="grid-2">
+                            <div class="field">
+                                <label>Location</label>
+                                <input type="text" id="location" name="location">
+                            </div>
+                            <div class="field">
+                                <label>Website / Portfolio</label>
+                                <input type="text" id="website" name="website">
+                            </div>
+                        </div>
+                        <div class="field">
+                            <label>Professional Summary</label>
+                            <textarea id="summary" name="summary" rows="3"></textarea>
+                        </div>
+                        <div class="field">
+                            <label>Skills (comma separated)</label>
+                            <input type="text" id="skills" placeholder="e.g. Python, Docker, React, PostgreSQL">
+                        </div>
+                    </section>
+
+                    <!-- Experience -->
+                    <section class="form-section">
+                        <div class="section-head-action">
+                            <h3>Work Experience</h3>
+                            <button type="button" id="btn-add-exp" class="btn-sm">+ Add Job</button>
+                        </div>
+                        <div id="exp-container" class="repeatable-list"></div>
+                    </section>
+
+                    <!-- Education -->
+                    <section class="form-section">
+                        <div class="section-head-action">
+                            <h3>Education</h3>
+                            <button type="button" id="btn-add-edu" class="btn-sm">+ Add School</button>
+                        </div>
+                        <div id="edu-container" class="repeatable-list"></div>
+                    </section>
+
+                    <!-- Projects -->
+                    <section class="form-section">
+                        <div class="section-head-action">
+                            <h3>Key Projects</h3>
+                            <button type="button" id="btn-add-proj" class="btn-sm">+ Add Project</button>
+                        </div>
+                        <div id="proj-container" class="repeatable-list"></div>
+                    </section>
+                </form>
+            </aside>
+
+            <!-- Preview Pane -->
+            <main class="preview-pane">
+                <div class="preview-wrapper" id="preview-viewport">
+                    <div id="resume-document" class="a4-sheet">
+                        <!-- Rendered resume template injects here -->
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script>
+        window.INITIAL_SAMPLE = {{ sample_json | tojson }};
+    </script>
+    <script src="/static/js/app.js"></script>
+</body>
+</html>

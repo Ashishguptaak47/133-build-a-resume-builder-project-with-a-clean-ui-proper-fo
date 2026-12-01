@@ -1,0 +1,90 @@
+<div class="template-modern">
+    <header class="tmpl-header">
+        <h1 class="tmpl-name">{{ resume.full_name }}</h1>
+        <p class="tmpl-title">{{ resume.title }}</p>
+        <div class="tmpl-contact-bar">
+            {% if resume.email %}<span>{{ resume.email }}</span>{% endif %}
+            {% if resume.phone %}<span>•</span><span>{{ resume.phone }}</span>{% endif %}
+            {% if resume.location %}<span>•</span><span>{{ resume.location }}</span>{% endif %}
+            {% if resume.website %}<span>•</span><span>{{ resume.website }}</span>{% endif %}
+        </div>
+    </header>
+
+    {% if resume.summary %}
+    <section class="tmpl-section">
+        <h2 class="tmpl-heading">Professional Summary</h2>
+        <p class="tmpl-text">{{ resume.summary }}</p>
+    </section>
+    {% endif %}
+
+    {% if resume.skills and resume.skills|length > 0 %}
+    <section class="tmpl-section">
+        <h2 class="tmpl-heading">Core Competencies</h2>
+        <div class="tmpl-skill-chips">
+            {% for skill in resume.skills %}
+                <span class="tmpl-chip">{{ skill }}</span>
+            {% endfor %}
+        </div>
+    </section>
+    {% endif %}
+
+    {% if resume.experience and resume.experience|length > 0 %}
+    <section class="tmpl-section">
+        <h2 class="tmpl-heading">Work Experience</h2>
+        {% for item in resume.experience %}
+        <div class="tmpl-entry">
+            <div class="tmpl-entry-header">
+                <div>
+                    <span class="tmpl-bold">{{ item.title }}</span>
+                    {% if item.company %}<span class="tmpl-sub"> — {{ item.company }}</span>{% endif %}
+                </div>
+                <span class="tmpl-meta">{{ item.start_date }} - {{ "Present" if item.current else item.end_date }}{% if item.location %} | {{ item.location }}{% endif %}</span>
+            </div>
+            {% if item.description %}
+            <p class="tmpl-desc">{{ item.description }}</p>
+            {% endif %}
+        </div>
+        {% endfor %}
+    </section>
+    {% endif %}
+
+    {% if resume.projects and resume.projects|length > 0 %}
+    <section class="tmpl-section">
+        <h2 class="tmpl-heading">Featured Projects</h2>
+        {% for proj in resume.projects %}
+        <div class="tmpl-entry">
+            <div class="tmpl-entry-header">
+                <div>
+                    <span class="tmpl-bold">{{ proj.name }}</span>
+                    {% if proj.technologies %}<span class="tmpl-tech"> ({{ proj.technologies }})</span>{% endif %}
+                </div>
+                {% if proj.link %}<span class="tmpl-meta">{{ proj.link }}</span>{% endif %}
+            </div>
+            {% if proj.description %}
+            <p class="tmpl-desc">{{ proj.description }}</p>
+            {% endif %}
+        </div>
+        {% endfor %}
+    </section>
+    {% endif %}
+
+    {% if resume.education and resume.education|length > 0 %}
+    <section class="tmpl-section">
+        <h2 class="tmpl-heading">Education</h2>
+        {% for edu in resume.education %}
+        <div class="tmpl-entry">
+            <div class="tmpl-entry-header">
+                <div>
+                    <span class="tmpl-bold">{{ edu.degree }}</span>
+                    {% if edu.institution %}<span class="tmpl-sub"> — {{ edu.institution }}</span>{% endif %}
+                </div>
+                {% if edu.year %}<span class="tmpl-meta">{{ edu.year }}</span>{% endif %}
+            </div>
+            {% if edu.details %}
+            <p class="tmpl-desc">{{ edu.details }}</p>
+            {% endif %}
+        </div>
+        {% endfor %}
+    </section>
+    {% endif %}
+</div>

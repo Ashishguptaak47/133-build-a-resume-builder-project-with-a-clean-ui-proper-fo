@@ -1,0 +1,79 @@
+<div class="template-minimal">
+    <header class="min-header">
+        <h1 class="min-name">{{ resume.full_name }}</h1>
+        <div class="min-subline">{{ resume.title }}</div>
+        <div class="min-meta">
+            {% if resume.email %}<span>{{ resume.email }}</span>{% endif %}
+            {% if resume.phone %}<span>/</span><span>{{ resume.phone }}</span>{% endif %}
+            {% if resume.location %}<span>/</span><span>{{ resume.location }}</span>{% endif %}
+            {% if resume.website %}<span>/</span><span>{{ resume.website }}</span>{% endif %}
+        </div>
+    </header>
+
+    {% if resume.summary %}
+    <div class="min-block">
+        <div class="min-label">Profile</div>
+        <div class="min-content"><p>{{ resume.summary }}</p></div>
+    </div>
+    {% endif %}
+
+    {% if resume.skills and resume.skills|length > 0 %}
+    <div class="min-block">
+        <div class="min-label">Skills</div>
+        <div class="min-content">
+            <p class="min-skills-list">{{ resume.skills|join(' • ') }}</p>
+        </div>
+    </div>
+    {% endif %}
+
+    {% if resume.experience and resume.experience|length > 0 %}
+    <div class="min-block">
+        <div class="min-label">Experience</div>
+        <div class="min-content">
+            {% for item in resume.experience %}
+            <div class="min-item">
+                <div class="min-row">
+                    <strong>{{ item.title }}</strong>, {{ item.company }}
+                    <span class="min-date">{{ item.start_date }} – {{ "Present" if item.current else item.end_date }}</span>
+                </div>
+                {% if item.description %}<p>{{ item.description }}</p>{% endif %}
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+
+    {% if resume.projects and resume.projects|length > 0 %}
+    <div class="min-block">
+        <div class="min-label">Projects</div>
+        <div class="min-content">
+            {% for proj in resume.projects %}
+            <div class="min-item">
+                <div class="min-row">
+                    <strong>{{ proj.name }}</strong> {% if proj.technologies %}<em>[{{ proj.technologies }}]</em>{% endif %}
+                    {% if proj.link %}<span class="min-date">{{ proj.link }}</span>{% endif %}
+                </div>
+                {% if proj.description %}<p>{{ proj.description }}</p>{% endif %}
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+
+    {% if resume.education and resume.education|length > 0 %}
+    <div class="min-block">
+        <div class="min-label">Education</div>
+        <div class="min-content">
+            {% for edu in resume.education %}
+            <div class="min-item">
+                <div class="min-row">
+                    <strong>{{ edu.degree }}</strong> — {{ edu.institution }}
+                    <span class="min-date">{{ edu.year }}</span>
+                </div>
+                {% if edu.details %}<p>{{ edu.details }}</p>{% endif %}
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+</div>
